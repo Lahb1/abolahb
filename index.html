@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="ABO LAHB — Discord Bot Developer & JavaScript Developer">
+  <title>ABO LAHB | Developer Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#080808;--panel:#101010;--panel2:#141414;--line:#252525;--text:#f4f4f4;--muted:#a1a1aa;--red:#b91c1c;--red2:#ef4444;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(127,29,29,.18),transparent 34%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',Inter,sans-serif;line-height:1.7}
+    body[lang="en"]{font-family:Inter,sans-serif}a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:900 22px Inter,sans-serif;letter-spacing:1px}.brand span{color:var(--red2)}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#c8c8c8;font-size:13px}.nav-links a:hover{color:white}.nav-actions{display:flex;gap:9px;align-items:center}
+    .lang,.menu-btn{background:#151515;color:white;border:1px solid #303030;border-radius:10px;padding:9px 13px;cursor:pointer;font:600 12px Inter,sans-serif}.menu-btn{display:none}
+    .hero{min-height:660px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;padding:85px 0 100px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #492020;background:rgba(127,29,29,.13);color:#ffb4b4;padding:7px 13px;border-radius:30px;font-size:12px}
+    .pulse{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 14px #ef4444}
+    h1{font-size:clamp(48px,7vw,82px);line-height:1.08;margin:22px 0 15px;letter-spacing:-2px;font-weight:900;font-family:Inter,'IBM Plex Sans Arabic',sans-serif}
+    h1 .accent{color:var(--red2);text-shadow:0 0 35px rgba(239,68,68,.18)}.subtitle{font-size:clamp(18px,2vw,23px);font-weight:600;color:#dedede;margin:0 0 14px}
+    .hero-copy{color:var(--muted);max-width:610px;font-size:15px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:12px 19px;border-radius:11px;font-weight:700;font-size:13px;transition:.2s;border:1px solid var(--line)}
+    .btn-primary{background:linear-gradient(135deg,#991b1b,#dc2626);border-color:#b91c1c;color:white;box-shadow:0 10px 30px rgba(185,28,28,.18)}.btn-secondary{background:#111;color:#eee}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+    .hero-art{position:relative;display:grid;place-items:center;min-height:390px}.orbit{width:min(360px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid #442020;display:grid;place-items:center;position:relative;box-shadow:0 0 90px rgba(127,29,29,.12),inset 0 0 70px rgba(127,29,29,.08)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #2b2020;border-radius:50%;inset:25px}.orbit:after{inset:52px;border-color:#382020}
+    .monogram{z-index:1;width:190px;height:190px;border-radius:35px;transform:rotate(-8deg);display:block;overflow:hidden;background:linear-gradient(145deg,#1e1e1e,#090909);border:1px solid #632525;box-shadow:0 25px 80px #000,0 0 45px rgba(185,28,28,.2)}
+    .monogram img{width:100%;height:100%;display:block;object-fit:cover;transform:rotate(8deg) scale(1.08)}.float-tag{position:absolute;background:#151111;border:1px solid #462222;padding:9px 13px;border-radius:10px;color:#eee;font:600 11px Inter,sans-serif;box-shadow:0 10px 30px #000}.tag-one{top:14%;right:0}.tag-two{bottom:14%;left:0}
+    section{padding:92px 0;border-top:1px solid rgba(255,255,255,.055)}.section-head{margin-bottom:36px}.kicker{font:700 11px Inter,sans-serif;letter-spacing:2px;color:#ef7777;text-transform:uppercase}.section-title{font-size:clamp(30px,4vw,43px);margin:8px 0 8px;line-height:1.2}.section-desc{color:var(--muted);max-width:650px;font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}.card{background:linear-gradient(145deg,#121212,#0d0d0d);border:1px solid var(--line);border-radius:17px;padding:27px}.card p{color:#b5b5bd;font-size:14px;margin:0 0 12px}.info-list{display:grid;gap:13px}.info-row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #242424;padding-bottom:12px;font-size:13px}.info-row:last-child{border:0;padding:0}.info-row span:first-child{color:#888}.info-row strong{font-weight:600}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.skill{background:#101010;border:1px solid #252525;border-radius:14px;padding:20px;transition:.2s}.skill:hover,.project:hover{border-color:#713030;transform:translateY(-4px)}.skill-icon{width:38px;height:38px;border-radius:10px;background:#2a1111;color:#ff7777;display:grid;place-items:center;font:800 12px Inter,sans-serif;margin-bottom:14px}.skill h3{font-size:14px;margin:0 0 4px}.skill p{font-size:11px;color:#92929a;margin:0}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.project-cover{height:145px;background:radial-gradient(circle at 50% 40%,rgba(185,28,28,.3),transparent 60%),linear-gradient(135deg,#1a1111,#0b0b0b);display:grid;place-items:center;border-bottom:1px solid #292020;font:900 28px Inter,sans-serif;color:#e9baba;letter-spacing:2px}.project-body{padding:20px}.project h3{margin:0 0 8px;font-size:16px}.project p{margin:0;color:#9999a2;font-size:12px;min-height:62px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip{font:600 10px Inter,sans-serif;color:#d9aaaa;border:1px solid #492727;background:#1b1010;border-radius:20px;padding:5px 9px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.service{padding:23px;background:#101010;border:1px solid var(--line);border-radius:15px}.service .number{font:800 12px Inter,sans-serif;color:#e05b5b}.service h3{font-size:16px;margin:10px 0 5px}.service p{font-size:12px;color:#999;margin:0}
+    .contact-box{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:38px;background:radial-gradient(circle at 90% 10%,rgba(185,28,28,.18),transparent 40%),#101010;border:1px solid #392020;border-radius:20px}.contact-box h2{font-size:30px;margin:0 0 8px}.contact-box p{margin:0;color:#aaa;font-size:13px}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+    footer{padding:28px 0;border-top:1px solid #222;color:#777;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-brand{font:800 13px Inter,sans-serif;color:#ddd}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+    [dir="ltr"] .hero-copy,[dir="ltr"] .section-desc{text-align:left}
+    @media(max-width:850px){.nav-links{gap:13px}.hero{grid-template-columns:1fr .8fr;gap:20px}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.container{width:min(100% - 30px,var(--max))}nav{height:66px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:#0d0d0d;border-bottom:1px solid #292929;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:5px}.hero{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0;padding:55px 0 75px;gap:35px}.hero-art{min-height:280px}.orbit{width:260px}.monogram{width:140px;height:140px}.tag-one{right:4%}.tag-two{left:4%}h1{font-size:53px}.about-grid{grid-template-columns:1fr}section{padding:68px 0}.projects,.services{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column;padding:27px}.contact-box h2{font-size:25px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+
+    .main-menu-screen{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:22px;background:rgba(0,0,0,.86);backdrop-filter:blur(14px)}
+    .main-menu-screen.open{display:grid}.main-menu-card{width:min(560px,100%);max-height:90vh;overflow:auto;padding:30px;border:1px solid #542626;border-radius:22px;background:linear-gradient(145deg,#171010,#090909);box-shadow:0 25px 100px #000,0 0 60px rgba(185,28,28,.15)}
+    .main-menu-card h2{font-size:30px;margin:8px 0}.main-menu-card p{color:#999;margin:0 0 20px;font-size:13px}
+    .menu-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+    .menu-options a{display:block;padding:13px 15px;border:1px solid #302424;border-radius:11px;background:#101010;color:#eee;font-size:13px;font-weight:600;transition:.2s}
+    .menu-options a:hover{border-color:#b91c1c;background:#1b1010;transform:translateY(-2px)}
+    .floating-menu{position:fixed;z-index:50;bottom:20px;right:20px;border:1px solid #6d2929;border-radius:30px;background:#9b1c1c;color:#fff;padding:12px 17px;font:700 12px 'IBM Plex Sans Arabic',Inter,sans-serif;box-shadow:0 8px 30px #0008;cursor:pointer}
+    .nav-wrap{z-index:40}
+    @media(max-width:650px){.main-menu-card{padding:23px 18px}.menu-options{grid-template-columns:1fr 1fr}.floating-menu{bottom:14px;right:14px}}
+    .welcome-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,rgba(153,27,27,.22),transparent 42%),#070707;display:grid;place-items:center;padding:24px;transition:opacity .55s ease,visibility .55s ease}
+    .welcome-screen.hide{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{text-align:center;width:min(540px,100%);padding:42px 28px;border:1px solid #492020;border-radius:24px;background:linear-gradient(145deg,rgba(25,17,17,.96),rgba(10,10,10,.98));box-shadow:0 25px 100px #000,0 0 65px rgba(185,28,28,.12)}
+    .welcome-avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid #a83232;box-shadow:0 0 35px rgba(239,68,68,.22);margin-bottom:18px}.welcome-card h2{font:900 clamp(30px,7vw,46px) Inter,sans-serif;margin:0 0 8px}.welcome-card h2 span{color:#ef4444}.welcome-card p{color:#aaa;font-size:14px;margin:0 0 24px}.welcome-enter{border:0;cursor:pointer;font:700 14px 'IBM Plex Sans Arabic',Inter,sans-serif}
+    .social-menu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.social-menu a{font:600 11px Inter,sans-serif;color:#ddd;border:1px solid #492727;background:#1a1010;padding:8px 10px;border-radius:9px}.social-menu a:hover{border-color:#b91c1c;color:white}
+    .server-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.server-card{background:linear-gradient(145deg,#141414,#0d0d0d);border:1px solid #302020;border-radius:16px;padding:23px}.server-top{display:flex;align-items:center;gap:13px;margin-bottom:15px}.server-avatar{width:54px;height:54px;border-radius:14px;object-fit:cover;border:1px solid #5b2929;background:#211}.server-icon{width:46px;height:46px;border-radius:13px;background:#2a1111;border:1px solid #5b2929;display:grid;place-items:center;color:#ff7777;font:800 16px Inter,sans-serif}.server-card h3{margin:0;font-size:16px}.server-card .server-label{color:#e87979;font:700 10px Inter,sans-serif;letter-spacing:1px}.server-id{direction:ltr;text-align:left;font:600 11px Inter,sans-serif;color:#b8b8c0;background:#090909;border:1px solid #282828;border-radius:8px;padding:10px;overflow-wrap:anywhere;margin-top:12px}.server-note{font-size:12px;color:#999;margin:0}
+    .server-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+    .server-stat{background:#090909;border:1px solid #292323;border-radius:10px;padding:10px 12px}
+    .server-stat strong{display:block;font:800 19px Inter,sans-serif;color:#f4f4f4;direction:ltr;text-align:right}
+    .server-stat span{font-size:11px;color:#999}
+    .server-members,.server-channels{margin-top:14px;padding-top:13px;border-top:1px solid #292323}
+    .server-subtitle{font-size:12px;font-weight:700;color:#ddd;margin:0 0 10px}
+    .member-list{display:flex;flex-wrap:wrap;gap:8px}
+    .member-chip{display:flex;align-items:center;gap:7px;background:#090909;border:1px solid #292323;border-radius:22px;padding:5px 9px;font-size:10px;color:#ccc;max-width:100%}
+    .member-chip img{width:23px;height:23px;border-radius:50%;object-fit:cover}
+    .channel-list{display:flex;gap:7px;flex-wrap:wrap}.channel-chip{font-size:10px;color:#d9aaaa;background:#1b1010;border:1px solid #492727;border-radius:7px;padding:5px 8px}
+    .server-status{font-size:11px;color:#999;margin-top:12px}.server-join{display:inline-flex;margin-top:14px;padding:9px 13px;border-radius:9px;background:#8f1d1d;color:white;font-size:11px;font-weight:700}
+    @media(max-width:650px){.server-grid{grid-template-columns:1fr}.welcome-card{padding:34px 20px}.social-menu{width:100%}}
+
+  </style>
+</head>
+<body lang="ar">
+  <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="welcome-card">
+      <img class="welcome-avatar" src="https://cdn.discordapp.com/avatars/1172252666454343684/5601da3db67a0c1cf0533733c473c5d8.webp?size=256" alt="ABO LAHB" onerror="this.style.display='none'">
+      <div class="kicker" data-ar="أهلاً وسهلاً بك في موقعي الشخصي" data-en="WELCOME TO MY PERSONAL WEBSITE">أهلاً وسهلاً بك في موقعي الشخصي</div>
+      <h2>ABO <span>LAHB</span></h2>
+      <p data-ar="مطور بوتات ديسكورد ومهتم ببناء تجارب رقمية مميزة." data-en="Discord bot developer focused on building great digital experiences.">مطور بوتات ديسكورد ومهتم ببناء تجارب رقمية مميزة.</p>
+      <button class="btn btn-primary welcome-enter" id="enterSite" data-ar="فتح القائمة ☰" data-en="Open menu ☰">فتح القائمة ☰</button>
+    </div>
+  </div>
+  <div class="main-menu-screen" id="mainMenu" aria-hidden="true">
+    <div class="main-menu-card">
+      <div class="kicker">ABO LAHB / MENU</div>
+      <h2 data-ar="القائمة الرئيسية" data-en="Main Menu">القائمة الرئيسية</h2>
+      <p data-ar="اختر القسم الذي تريد استكشافه." data-en="Choose a section to explore.">اختر القسم الذي تريد استكشافه.</p>
+      <div class="menu-options">
+        <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a>
+        <a href="#experience" data-ar="خبراتي" data-en="Experience">خبراتي</a>
+        <a href="#servers" data-ar="أهم السيرفرات" data-en="Featured Servers">أهم السيرفرات</a>
+        <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+        <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+        <a href="https://discord.com/users/1172252666454343684" target="_blank" rel="noopener">Discord ↗</a>
+        <a href="https://www.snapchat.com/add/yser_215?share_id=DUrn3qkCt1c&locale=ar-SA" target="_blank" rel="noopener">Snapchat ↗</a>
+      </div>
+      <button class="btn btn-secondary" id="closeMenu" data-ar="رجوع للموقع" data-en="Back to website">رجوع للموقع</button>
+    </div>
+  </div>
+  <button class="floating-menu" id="floatingMenu" type="button" data-ar="☰ القائمة" data-en="☰ Menu">☰ القائمة</button>
+  <div class="nav-wrap"><div class="container"><nav>
+    <a class="brand" href="#home">ABO <span>LAHB</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="#about" data-ar="من أنا" data-en="About">من أنا</a><a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a><a href="#experience" data-ar="خبراتي" data-en="Experience">خبراتي</a><a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a><a href="#servers" data-ar="السيرفرات" data-en="Servers">السيرفرات</a><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+      <div class="social-menu"><a href="https://discord.com/users/1172252666454343684" target="_blank" rel="noopener">Discord ↗</a><a href="https://www.snapchat.com/add/yser_215?share_id=DUrn3qkCt1c&locale=ar-SA" target="_blank" rel="noopener">Snapchat ↗</a></div>
+    </div>
+    <div class="nav-actions"><button class="lang" id="langBtn" type="button">EN</button><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button><button class="menu-btn" id="openMenuTop" type="button" data-ar="القائمة" data-en="Menu">القائمة</button></div>
+  </nav></div></div>
+
+  <main>
+    <div class="container"><header class="hero" id="home">
+      <div class="hero-content reveal">
+        <div class="eyebrow"><span class="pulse"></span><span data-ar="مطور بوتات ديسكورد" data-en="DISCORD BOT DEVELOPER">مطور بوتات ديسكورد</span></div>
+        <h1>ABO <span class="accent">LAHB</span></h1>
+        <p class="subtitle" data-ar="أحوّل الأفكار إلى تجارب رقمية." data-en="Turning ideas into digital experiences.">أحوّل الأفكار إلى تجارب رقمية.</p>
+        <p class="hero-copy" data-ar="أهلاً بك في موقعي الشخصي. أعمل على تطوير بوتات Discord وحلول JavaScript مخصصة، مع التركيز على بناء أنظمة عملية وتجربة استخدام مرتبة." data-en="Welcome to my personal portfolio. I build Discord bots and custom JavaScript solutions, focusing on practical systems and polished user experiences.">أهلاً بك في موقعي الشخصي. أعمل على تطوير بوتات Discord وحلول JavaScript مخصصة، مع التركيز على بناء أنظمة عملية وتجربة استخدام مرتبة.</p>
+        <div class="hero-buttons"><a class="btn btn-primary" href="#experience" data-ar="استكشف أعمالي ↙" data-en="Explore my work ↙">استكشف أعمالي ↙</a><a class="btn btn-secondary" href="#contact" data-ar="تواصل معي" data-en="Get in touch">تواصل معي</a></div>
+      </div>
+      <div class="hero-art reveal"><div class="orbit"><div class="monogram"><img src="https://cdn.discordapp.com/avatars/1172252666454343684/5601da3db67a0c1cf0533733c473c5d8.webp?size=4096" alt="ABO LAHB Discord avatar" loading="eager"></div><div class="float-tag tag-one">DISCORD.JS</div><div class="float-tag tag-two">JAVASCRIPT</div></div></div>
+    </header></div>
+
+    <section id="about"><div class="container">
+      <div class="section-head reveal"><div class="kicker">01 / ABOUT</div><h2 class="section-title" data-ar="من أنا؟" data-en="Who am I?">من أنا؟</h2><p class="section-desc" data-ar="تعرف على المطور خلف الاسم، وعلى المجال الذي أعمل فيه." data-en="Meet the developer behind the name and the work I focus on.">تعرف على المطور خلف الاسم، وعلى المجال الذي أعمل فيه.</p></div>
+      <div class="about-grid"><div class="card reveal"><p data-ar="أنا ABO LAHB، مطور مهتم ببرمجة بوتات ديسكورد وتطوير الأنظمة التي تساعد المجتمعات على التنظيم والتفاعل. أستمتع بتحويل الاحتياجات والأفكار إلى أدوات واضحة وسهلة الاستخدام." data-en="I'm ABO LAHB, a developer interested in Discord bot development and building systems that help communities stay organized and engaged. I enjoy turning needs and ideas into clear, easy-to-use tools.">أنا ABO LAHB، مطور مهتم ببرمجة بوتات ديسكورد وتطوير الأنظمة التي تساعد المجتمعات على التنظيم والتفاعل. أستمتع بتحويل الاحتياجات والأفكار إلى أدوات واضحة وسهلة الاستخدام.</p><p data-ar="أهتم بجودة الكود، وتنظيم المشروع، وتجربة المستخدم، وأحرص على أن يكون كل مشروع قابلاً للتطوير حسب الحاجة." data-en="I care about code quality, project structure, and user experience, while keeping each project ready to evolve as requirements grow.">أهتم بجودة الكود، وتنظيم المشروع، وتجربة المستخدم، وأحرص على أن يكون كل مشروع قابلاً للتطوير حسب الحاجة.</p></div>
+      <div class="card reveal"><div class="info-list"><div class="info-row"><span data-ar="الاسم" data-en="Name">الاسم</span><strong>ABO LAHB</strong></div><div class="info-row"><span data-ar="التخصص" data-en="Specialty">التخصص</span><strong data-ar="تطوير بوتات Discord" data-en="Discord Bot Development">تطوير بوتات Discord</strong></div><div class="info-row"><span data-ar="اللغة البرمجية" data-en="Main language">اللغة البرمجية</span><strong>JavaScript</strong></div><div class="info-row"><span data-ar="التقنيات" data-en="Technologies">التقنيات</span><strong>Node.js · Discord.js</strong></div><div class="info-row"><span data-ar="الاهتمام" data-en="Focus">الاهتمام</span><strong data-ar="أنظمة مخصصة وتجربة استخدام" data-en="Custom systems & UX">أنظمة مخصصة وتجربة استخدام</strong></div></div></div></div>
+    </div></section>
+
+    <section id="skills"><div class="container"><div class="section-head reveal"><div class="kicker">02 / TOOLKIT</div><h2 class="section-title" data-ar="مهاراتي وتقنياتي" data-en="Skills & Technologies">مهاراتي وتقنياتي</h2><p class="section-desc" data-ar="الأدوات والتقنيات التي أستخدمها في تطوير مشاريعي." data-en="The tools and technologies I use to build my projects.">الأدوات والتقنيات التي أستخدمها في تطوير مشاريعي.</p></div>
+      <div class="skills">
+        <div class="skill reveal"><div class="skill-icon">JS</div><h3>JavaScript</h3><p data-ar="لغة تطوير التطبيقات والبوتات" data-en="Application and bot development">لغة تطوير التطبيقات والبوتات</p></div>
+        <div class="skill reveal"><div class="skill-icon">N</div><h3>Node.js</h3><p data-ar="بيئة تشغيل JavaScript" data-en="JavaScript runtime">بيئة تشغيل JavaScript</p></div>
+        <div class="skill reveal"><div class="skill-icon">D.js</div><h3>Discord.js</h3><p data-ar="التعامل مع Discord API" data-en="Working with the Discord API">التعامل مع Discord API</p></div>
+        <div class="skill reveal"><div class="skill-icon">API</div><h3>REST APIs</h3><p data-ar="ربط الخدمات والأنظمة" data-en="Connecting services and systems">ربط الخدمات والأنظمة</p></div>
+        <div class="skill reveal"><div class="skill-icon">{ }</div><h3>JSON</h3><p data-ar="تنظيم البيانات والإعدادات" data-en="Data and configuration">تنظيم البيانات والإعدادات</p></div>
+        <div class="skill reveal"><div class="skill-icon">WEB</div><h3>HTML & CSS</h3><p data-ar="واجهات ويب متجاوبة" data-en="Responsive web interfaces">واجهات ويب متجاوبة</p></div>
+        <div class="skill reveal"><div class="skill-icon">GH</div><h3>Git / GitHub</h3><p data-ar="إدارة الإصدارات والمشاريع" data-en="Version and project management">إدارة الإصدارات والمشاريع</p></div>
+        <div class="skill reveal"><div class="skill-icon">DB</div><h3 data-ar="قواعد البيانات" data-en="Databases">قواعد البيانات</h3><p data-ar="حفظ وإدارة بيانات المشاريع" data-en="Storing and managing project data">حفظ وإدارة بيانات المشاريع</p></div>
+      </div>
+    </div></section>
+
+    <section id="experience"><div class="container"><div class="section-head reveal"><div class="kicker">03 / EXPERIENCE</div><h2 class="section-title" data-ar="خبراتي ومجالاتي" data-en="Experience & Expertise">خبراتي ومجالاتي</h2><p class="section-desc" data-ar="مجالات البرمجة والتطوير التي أركز عليها." data-en="Development areas I focus on.">مجالات البرمجة والتطوير التي أركز عليها.</p></div>
+      <div class="projects">
+        <article class="project reveal"><div class="project-cover">DISCORD</div><div class="project-body"><h3 data-ar="تطوير بوتات ديسكورد" data-en="Discord Bot Development">تطوير بوتات ديسكورد</h3><p data-ar="بناء أوامر وأنظمة تفاعلية باستخدام Discord.js وواجهات Discord الرسمية." data-en="Building commands and interactive systems with Discord.js and official Discord APIs.">بناء أوامر وأنظمة تفاعلية باستخدام Discord.js وواجهات Discord الرسمية.</p><div class="chips"><span class="chip">Discord.js</span><span class="chip">Node.js</span></div></div></article>
+        <article class="project reveal"><div class="project-cover">SYSTEMS</div><div class="project-body"><h3 data-ar="أنظمة الإدارة والمجتمعات" data-en="Community Systems">أنظمة الإدارة والمجتمعات</h3><p data-ar="خبرة في مفاهيم التذاكر والصلاحيات والحماية والمستويات والسجلات." data-en="Experience with ticketing, permissions, moderation, leveling, and logging concepts.">خبرة في مفاهيم التذاكر والصلاحيات والحماية والمستويات والسجلات.</p><div class="chips"><span class="chip">Automation</span><span class="chip">JSON</span></div></div></article>
+        <article class="project reveal"><div class="project-cover">WEB DEV</div><div class="project-body"><h3 data-ar="تطوير مواقع الويب" data-en="Website Development">تطوير مواقع الويب</h3><p data-ar="إنشاء واجهات متجاوبة وتصميم صفحات شخصية ولوحات تحكم باستخدام تقنيات الويب." data-en="Creating responsive interfaces, personal websites, and dashboards with web technologies.">إنشاء واجهات متجاوبة وتصميم صفحات شخصية ولوحات تحكم باستخدام تقنيات الويب.</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div></article>
+        <article class="project reveal"><div class="project-cover">BACKEND</div><div class="project-body"><h3 data-ar="برمجة JavaScript وNode.js" data-en="JavaScript & Node.js">برمجة JavaScript وNode.js</h3><p data-ar="تنظيم الأكواد وبناء وظائف خلفية والتعامل مع الملفات والبيانات." data-en="Structuring code, building backend functionality, and handling files and data.">تنظيم الأكواد وبناء وظائف خلفية والتعامل مع الملفات والبيانات.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span></div></div></article>
+        <article class="project reveal"><div class="project-cover">API</div><div class="project-body"><h3 data-ar="واجهات API والتكاملات" data-en="APIs & Integrations">واجهات API والتكاملات</h3><p data-ar="ربط الخدمات والتعامل مع طلبات HTTP وتبادل البيانات بين الأنظمة." data-en="Connecting services and exchanging data between systems through HTTP APIs.">ربط الخدمات والتعامل مع طلبات HTTP وتبادل البيانات بين الأنظمة.</p><div class="chips"><span class="chip">REST API</span><span class="chip">JSON</span></div></div></article>
+        <article class="project reveal"><div class="project-cover">UI / UX</div><div class="project-body"><h3 data-ar="واجهات وتجربة المستخدم" data-en="UI & User Experience">واجهات وتجربة المستخدم</h3><p data-ar="الاهتمام بوضوح الواجهات وسهولة الاستخدام وتوافق المواقع مع مختلف الشاشات." data-en="Focusing on clear interfaces, usability, and responsive layouts across devices.">الاهتمام بوضوح الواجهات وسهولة الاستخدام وتوافق المواقع مع مختلف الشاشات.</p><div class="chips"><span class="chip">Responsive</span><span class="chip">UI</span></div></div></article>
+      </div>
+    </div></section>
+
+    <section id="servers"><div class="container"><div class="section-head reveal"><div class="kicker">04 / DISCORD SERVERS</div><h2 class="section-title" data-ar="أهم السيرفرات" data-en="Featured Servers">أهم السيرفرات</h2><p class="section-desc" data-ar="سيرفرات ديسكورد المميزة التي أتابعها." data-en="Featured Discord communities.">سيرفرات ديسكورد المميزة التي أتابعها.</p></div>
+      <div class="server-grid" id="discordServers">
+        <article class="server-card reveal" data-guild-id="770209206682386433" data-members-total="15000">
+          <div class="server-top"><img class="server-avatar" src="https://cdn.discordapp.com/icons/770209206682386433/8ff16e9f8a009646dbb687223b1acf0c.webp?size=256" alt="Server 1"><div><div class="server-label">FEATURED COMMUNITY</div><h3 data-ar="ajooy" data-en="Featured Discord Community">ajooy</h3></div></div>
+          <div class="server-stats"><div class="server-stat"><strong>15K</strong><span data-ar="إجمالي الأعضاء" data-en="Total members">إجمالي الأعضاء</span></div></div>
+          <p class="server-note" data-ar="مجتمع ديسكورد ضمن قائمة السيرفرات المميزة." data-en="A Discord community featured in this portfolio.">مجتمع ديسكورد ضمن قائمة السيرفرات المميزة.</p>
+          <div class="server-channels"><h4 class="server-subtitle" data-ar="القنوات المتاحة بالودجت" data-en="Widget channels">القنوات المتاحة بالودجت</h4><div class="channel-list channel-list-data">—</div></div>
+          <div class="server-id">ID: 770209206682386433</div>
+          <a class="server-join" href="https://discord.gg/tu43p9GQG" target="_blank" rel="noopener" data-ar="انضم إلى السيرفر ↗" data-en="Join server ↗">انضم إلى السيرفر ↗</a>
+        </article>
+        <article class="server-card reveal" data-guild-id="1345048278068101150" data-members-total="2750">
+          <div class="server-top"><img class="server-avatar" src="https://cdn.discordapp.com/icons/1345048278068101150/a_82e791d81b74614b2adf91dbef3ab5ce.gif?size=256" alt="Server 2"><div><div class="server-label">FEATURED COMMUNITY</div><h3 data-ar="|| 𝐑𝐎𝐘𝐀𝐋 𝐄𝐀𝐆𝐋𝐄𝐒 ||" data-en="|| 𝐑𝐎𝐘𝐀𝐋 𝐄𝐀𝐆𝐋𝐄𝐒 ||">|| 𝐑𝐎𝐘𝐀𝐋 𝐄𝐀𝐆𝐋𝐄𝐒 ||</h3></div></div>
+          <div class="server-stats"><div class="server-stat"><strong>2,750</strong><span data-ar="إجمالي الأعضاء" data-en="Total members">إجمالي الأعضاء</span></div></div>
+          <p class="server-note" data-ar="مجتمع ديسكورد ضمن قائمة السيرفرات المميزة." data-en="A Discord community featured in this portfolio.">مجتمع ديسكورد ضمن قائمة السيرفرات المميزة.</p>
+          <div class="server-channels"><h4 class="server-subtitle" data-ar="القنوات المتاحة بالودجت" data-en="Widget channels">القنوات المتاحة بالودجت</h4><div class="channel-list channel-list-data">—</div></div>
+          <div class="server-id">ID: 1345048278068101150</div>
+          <a class="server-join" href="https://discord.gg/xjh9Be9pD" target="_blank" rel="noopener" data-ar="انضم إلى السيرفر ↗" data-en="Join server ↗">انضم إلى السيرفر ↗</a>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="services"><div class="container"><div class="section-head reveal"><div class="kicker">05 / SERVICES</div><h2 class="section-title" data-ar="ماذا أقدم؟" data-en="What I offer">ماذا أقدم؟</h2><p class="section-desc" data-ar="أساعدك على تحويل احتياج مجتمعك إلى نظام عملي داخل Discord." data-en="I help turn your community's needs into practical Discord solutions.">أساعدك على تحويل احتياج مجتمعك إلى نظام عملي داخل Discord.</p></div>
+      <div class="services">
+        <div class="service reveal"><div class="number">01</div><h3 data-ar="برمجة بوتات Discord" data-en="Discord Bot Development">برمجة بوتات Discord</h3><p data-ar="تطوير بوتات بأوامر وأنظمة تناسب طبيعة سيرفرك." data-en="Bots with commands and systems tailored to your server.">تطوير بوتات بأوامر وأنظمة تناسب طبيعة سيرفرك.</p></div>
+        <div class="service reveal"><div class="number">02</div><h3 data-ar="أنظمة ديسكورد المتقدمة" data-en="Advanced Discord Systems">أنظمة ديسكورد المتقدمة</h3><p data-ar="تذاكر، حماية، إدارة، مستويات، سجلات، ترحيب، وأتمتة عبر بوتات رسمية وواجهات Discord المسموحة." data-en="Tickets, moderation, leveling, logs, welcome systems, and automation using official bots and supported Discord APIs.">تذاكر، حماية، إدارة، مستويات، سجلات، ترحيب، وأتمتة عبر بوتات رسمية وواجهات Discord المسموحة.</p></div>
+        <div class="service reveal"><div class="number">03</div><h3 data-ar="تطوير مواقع الويب" data-en="Website Development">تطوير مواقع الويب</h3><p data-ar="تصميم وبرمجة مواقع شخصية وتعريفية ولوحات تحكم متجاوبة مع الجوال والكمبيوتر." data-en="Designing responsive personal websites, portfolios, and web dashboards for mobile and desktop.">تصميم وبرمجة مواقع شخصية وتعريفية ولوحات تحكم متجاوبة مع الجوال والكمبيوتر.</p></div>
+        <div class="service reveal"><div class="number">04</div><h3 data-ar="تكاملات API" data-en="API Integrations">تكاملات API</h3><p data-ar="ربط البوتات والمواقع بخدمات خارجية وقواعد البيانات." data-en="Connecting bots and websites to external services and databases.">ربط البوتات والمواقع بخدمات خارجية وقواعد البيانات.</p></div>
+        <div class="service reveal"><div class="number">05</div><h3 data-ar="دعم Self-Bot" data-en="Self-Bot Support">دعم Self-Bot</h3><p data-ar="معلومات عامة عن أدوات Self-Bot غير الرسمية، مع التنبيه إلى أنها قد تخالف شروط Discord." data-en="General information about unofficial self-bot tools; these may violate Discord’s Terms of Service.">معلومات عامة عن أدوات Self-Bot غير الرسمية، مع التنبيه إلى أنها قد تخالف شروط Discord.</p></div>
+        <div class="service reveal"><div class="number">06</div><h3 data-ar="قريباً: دعم الألعاب" data-en="Coming Soon: Gaming Support">قريباً: دعم الألعاب</h3><p data-ar="قريباً سيتم إضافة خدمات ومشاريع مرتبطة بالألعاب." data-en="Gaming-related services and projects will be added soon.">قريباً سيتم إضافة خدمات ومشاريع مرتبطة بالألعاب.</p></div>
+      </div>
+    </div></section>
+
+    <section id="contact"><div class="container"><div class="contact-box reveal"><div><div class="kicker">06 / LET'S CONNECT</div><h2 data-ar="لديك فكرة مشروع؟" data-en="Have a project in mind?">لديك فكرة مشروع؟</h2><p data-ar="يسعدني التعرف على فكرتك ومناقشة طريقة تنفيذها." data-en="I'd be glad to hear your idea and discuss how to bring it to life.">يسعدني التعرف على فكرتك ومناقشة طريقة تنفيذها.</p></div><div class="contact-actions"><a class="btn btn-primary" id="discordLink" href="https://discord.com/users/1172252666454343684" target="_blank" rel="noopener" data-ar="تواصل عبر Discord ↗" data-en="Contact on Discord ↗">تواصل عبر Discord ↗</a><a class="btn btn-secondary" id="githubLink" href="https://www.snapchat.com/add/yser_215?share_id=DUrn3qkCt1c&locale=ar-SA" target="_blank" rel="noopener">Snapchat ↗</a></div></div></div></section>
+  </main>
+  <footer><div class="container footer-inner"><span class="footer-brand">ABO LAHB <span style="color:#ef4444">.</span></span><span data-ar="© 2026 ABO LAHB — جميع الحقوق محفوظة." data-en="© 2026 ABO LAHB — All rights reserved.">© 2026 ABO LAHB — جميع الحقوق محفوظة.</span><span data-ar="صُنع بشغف للبرمجة." data-en="Built with passion for code.">صُنع بشغف للبرمجة.</span></div></footer>
+
+  <script>
+    const langBtn=document.getElementById('langBtn');
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    let currentLang='ar';
+    function setLanguage(lang){
+      currentLang=lang;
+      document.documentElement.lang=lang;
+      document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+      document.body.lang=lang;
+      document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
+      langBtn.textContent=lang==='ar'?'EN':'عربي';
+      document.title=lang==='ar'?'ABO LAHB | مطور بوتات ديسكورد':'ABO LAHB | Developer Portfolio';
+    }
+    langBtn.addEventListener('click',()=>setLanguage(currentLang==='ar'?'en':'ar'));
+    const mainMenu=document.getElementById('mainMenu');
+    const openMainMenu=()=>{mainMenu.classList.add('open');mainMenu.setAttribute('aria-hidden','false')};
+    const closeMainMenu=()=>{mainMenu.classList.remove('open');mainMenu.setAttribute('aria-hidden','true')};
+    document.getElementById('enterSite').addEventListener('click',()=>{document.getElementById('welcomeScreen').classList.add('hide');openMainMenu()});
+    document.getElementById('closeMenu').addEventListener('click',closeMainMenu);
+    document.getElementById('floatingMenu').addEventListener('click',openMainMenu);
+    document.getElementById('openMenuTop').addEventListener('click',openMainMenu);
+    mainMenu.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{closeMainMenu();navLinks.classList.remove('open')}));
+    mainMenu.addEventListener('click',e=>{if(e.target===mainMenu)closeMainMenu()});
+    document.getElementById('welcomeScreen').addEventListener('click',e=>{if(e.target.id==='welcomeScreen')openMainMenu()});
+    menuBtn.addEventListener('click',()=>openMainMenu());
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Optional public Discord widget data: available channels.
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    async function loadDiscordServer(card){
+      const guildId = card.dataset.guildId;
+      try {
+        const response = await fetch(`https://discord.com/api/guilds/${guildId}/widget.json`, {cache:'no-store'});
+        if (!response.ok) return;
+        const data = await response.json();
+        const channelBox = card.querySelector('.channel-list-data');
+        const channels = Array.isArray(data.channels) ? data.channels.slice(0, 12) : [];
+        if (channelBox) channelBox.innerHTML = channels.map(channel => `<span class="channel-chip"># ${escapeHTML(channel.name)}</span>`).join('') || '—';
+      } catch (error) {
+        // Keep the manually supplied server icon and member total visible if the widget is unavailable.
+      }
+    }
+    document.querySelectorAll('[data-guild-id]').forEach(loadDiscordServer);
+
+  </script>
+</body>
+</html>
